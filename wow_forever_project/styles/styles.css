@@ -106,3 +106,162 @@
         width: 100%;
     }
 }
+
+.sectionGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.sectionCard {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 4px;
+    aspect-ratio: 3 / 1;
+    filter: drop-shadow(0px 0px 12px rgba(0, 0, 0, 0.5));
+}
+
+.sectionCard img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.6);
+    transition: transform .2s, filter .2s;
+}
+
+.sectionCard:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.85);
+}
+
+.sectionCardTitle {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 36px;
+    text-shadow: 0 0 10px black;
+    pointer-events: none;
+}
+
+.characterList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.characterLink {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 360px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px 18px;
+    border: 2px solid var(--class-color, rgb(219, 219, 219));
+    border-radius: 4px;
+    filter: drop-shadow(0px 0px 12px rgba(0, 0, 0, 0.5));
+    text-shadow: 0 0 6px black;
+}
+
+/* Beat the site-wide a:hover / a:active underline. */
+.characterLink:hover, .characterLink:active {
+    text-decoration: none;
+}
+
+/* Background picture, set per character in the HTML. Darkened so the text stays readable. */
+.characterBackground {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4);
+    transition: transform .2s, filter .2s;
+}
+
+.characterLink:hover .characterBackground {
+    transform: scale(1.05);
+    filter: brightness(0.65);
+}
+
+.characterHeader, .characterInfo {
+    position: relative;
+}
+
+.characterHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.characterTag {
+    padding: 2px 10px;
+    border: 1px solid rgb(220, 60, 60);
+    border-radius: 999px;
+    background: rgba(220, 60, 60, 0.2);
+    color: rgb(255, 120, 120);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.characterName {
+    color: var(--class-color, white);
+    font-size: 22px;
+}
+
+.characterInfo {
+    color: rgb(219, 219, 219);
+    font-size: 14px;
+}
+
+/* Class colours from https://warcraft.wiki.gg/wiki/Class_colors */
+.characterLink.rogue {
+    --class-color: #FFF468;
+}
+
+.characterLink.hunter {
+    --class-color: #AAD372;
+}
+
+.characterLink.warrior {
+    --class-color: #C69B6D;
+}
+
+.backToTop {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+    transition: background .2s, transform .2s;
+}
+
+.backToTop:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.1);
+}
+
+.backToTop[hidden] {
+    display: none;
+}
