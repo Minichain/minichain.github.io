@@ -16,8 +16,8 @@
 
 .projects {
     position: relative;
-    width: 1000px;
-    max-width: 1000px;
+    width: 1200px;
+    max-width: 1200px;
     text-align: center;
     margin: auto;
 }
@@ -26,90 +26,92 @@
     position: relative;
     text-align: center;
     margin-top: 50px;
+    padding: 0 10px 100px 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 30px;
 }
 
 .project {
     position: relative;
     display: flex;
-    margin-top: 50px;
-    margin-left: 10px;
-    margin-right: 10px;
+    flex-direction: column;
+    min-width: 0;
 }
 
+/* Same look and hover as the section cards of the WoW Forever page. */
 .projectImageDiv {
     position: relative;
-    width: 60%;
-    transition: transform .2s;
-}
-
-.projectDescription {
-    position: relative;
-    margin: auto;
-    width: 40%;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 4px;
+    filter: drop-shadow(0px 0px 12px rgba(0, 0, 0, 0.5));
 }
 
 .projectImage {
     display: block;
     width: 100%;
+    /* Scaled up a little so the blurred edges stay outside the card. */
+    transform: scale(1.05);
+    filter: brightness(0.45) blur(2px);
+    transition: transform .2s, filter .2s;
 }
 
-.projectImageDiv:hover {
-    -ms-transform: scale(1.01); /* IE 9 */
-    -webkit-transform: scale(1.01); /* Safari 3-8 */
-    transform: scale(1.01); 
-    /* filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.5)); */
+.projectImageDiv:hover .projectImage {
+    transform: scale(1.1);
+    filter: brightness(0.75) blur(2px);
 }
 
 .projectOverlay {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 100%;
-    width: 100%;
-    opacity: 0;
-    transition: .5s ease;
-    background-color: #0000007a;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Beat the site-wide a:hover / a:active underline. */
+.projectImageDiv a:hover, .projectImageDiv a:active {
+    text-decoration: none;
 }
 
 .projectOverlayText {
     color: white;
-    font-size: 30px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    -webkit-transform: translate(-50%, -50%);
-    -ms-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
+    padding: 0 16px;
     text-align: center;
+    text-shadow: 0 0 10px black;
 }
 
-.projectImageDiv:hover .projectOverlay {
-    opacity: 1.0;
+.projectOverlayText h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: normal;
 }
 
-.projectImageDiv:hover .projectOverlayText {
-    filter: drop-shadow(0px 0px 16px rgba(0, 0, 0, 1.0));
+.projectOverlayText p {
+    margin: 4px 0 0 0;
+    color: rgb(219, 219, 219);
 }
 
-@media (max-width:1024px) {
+@media (max-width:1224px) {
     .divTop, .projects, .topIcons, .bottomIcons {
         width: 100%;
     }
 }
 
 @media (max-width:1000px) {
+    .projectsInnerDiv {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width:650px) {
+    .projectsInnerDiv {
+        grid-template-columns: 1fr;
+    }
+
     .projectImageDiv {
-        width: 80%;
-        margin: 0 auto;
-    }
-
-    .project {
-        flex-direction: column;
-    }
-
-    .projectDescription {
         width: 90%;
+        margin: 0 auto;
     }
 }
